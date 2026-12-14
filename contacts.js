@@ -135,7 +135,7 @@ function filtrerParVille() {
 
   if (resultat.length !== 0) {
     console.log(
-      "\n📍 Contacts à " + nomVille.trim() + " (" + resultat.length + ") :",
+      "\n📍 Contacts à " + nomVille + " (" + resultat.length + ") :",
     );
     for (const profil of resultat) {
       console.log(
@@ -265,6 +265,49 @@ function supprimerContact() {
   afficherContacts();
 }
 
+// Ajouter un contact
+function ajouterContact() {
+
+  const demander = question => {
+    const saisie = prompt(question);
+    return saisie === null ? "" : saisie.trim();
+};
+
+console.log("\n➕ Nouveau contact :");
+    const nom = demander("Nom :");
+    const prenom = demander("Prénom :");
+    if (!nom || !prenom) {
+        console.log("⚠️ Le nom et le prénom sont obligatoires. Ajout annulé.");
+        return;
+    }
+
+    const email = demander("Email :");
+    const telephone = demander("Téléphone :");
+    const ville = demander("Ville :");
+    const ageSaisi = demander("Âge :");
+    const age = Number(ageSaisi);
+
+    if (ageSaisi === "" || isNaN(age) || age < 0) {
+        console.log("⚠️ Âge invalide. Ajout annulé.");
+        return;
+    }
+
+    const nouveauContact = {
+        prenom: prenom,
+        nom: nom,
+        age: age,
+        email: email,
+        telephone: telephone,
+        ville: ville,
+
+    };
+
+    contacts.push(nouveauContact);
+    console.log("✅ Contact ajouté : " + prenom + " " + nom);
+    console.log("Total : " + contacts.length + " contacts.");
+    afficherContacts()
+}
+
 // Lancer le menu
 function lancerMenu() {
   let choix;
@@ -277,6 +320,7 @@ function lancerMenu() {
     console.log("4-Filtrer les contacts par age");
     console.log("5-Trier des contacts par nom");
     console.log("6-Supprimer un contact de la liste");
+    console.log("7-Ajouter un contact")
     console.log("0-Fermer le menu");
     console.log("==========");
 
@@ -315,6 +359,11 @@ function lancerMenu() {
         supprimerContact();
         break;
 
+      case 7:
+        // Ajouter un contact
+        ajouterContact()
+        break;
+
       case 0:
         // Fermer le menu
         console.log("Menu fermé");
@@ -333,4 +382,8 @@ function lancerMenu() {
 
 // === Lancer le menu ===
 // Décommentez la ligne suivante pour tester :
-// lancerMenu();
+// lancerMenu()
+
+
+
+
