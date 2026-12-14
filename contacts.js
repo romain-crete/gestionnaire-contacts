@@ -15,7 +15,7 @@ const contacts = [
   {
     prenom: "Jean",
     nom: "LEBON",
-    age: 34,
+    age: 35,
     email: "jean.lebon@zmail.fr",
     telephone: "06-02-02-02-02",
     ville: "Tours",
@@ -23,7 +23,7 @@ const contacts = [
   {
     prenom: "Kevin",
     nom: "DATA",
-    age: 23,
+    age: 40,
     email: "kevin.data@zmail.fr",
     telephone: "06-03-03-03-03",
     ville: "Paris",
@@ -31,7 +31,7 @@ const contacts = [
   {
     prenom: "Melvin",
     nom: "VITRO",
-    age: 52,
+    age: 50,
     email: "melvin.vitro@zmail.fr",
     telephone: "06-04-04-04-04",
     ville: "Orléans",
@@ -39,7 +39,7 @@ const contacts = [
   {
     prenom: "Robert",
     nom: "PIERRE",
-    age: 19,
+    age: 20,
     email: "robert.pierre@zmail.fr",
     telephone: "06-05-05-05-05",
     ville: "Blois",
@@ -47,7 +47,7 @@ const contacts = [
   {
     prenom: "Hugo",
     nom: "LEBOSS",
-    age: 45,
+    age: 35,
     email: "hugo.leboss@zmail.fr",
     telephone: "06-06-06-06-06",
     ville: "Tours",
@@ -55,7 +55,7 @@ const contacts = [
   {
     prenom: "Jeane",
     nom: "FLECHE",
-    age: 31,
+    age: 20,
     email: "jeane.fleche@zmail.fr",
     telephone: "06-07-07-07-07",
     ville: "Paris",
@@ -63,7 +63,7 @@ const contacts = [
   {
     prenom: "Chloe",
     nom: "MARCHAND",
-    age: 27,
+    age: 20,
     email: "chloe.marchand@zmail.fr",
     telephone: "06-08-08-08-08",
     ville: "Orléans",
@@ -151,6 +151,43 @@ function filtrerParVille() {
   }
 }
 
+// Filtre les contacts par age
+function filtrerParAge() {
+  const min = Number(
+    prompt("Entrez la valeur minimum  pour la tranche d'age de recherche :"),
+  );
+  const max = Number(
+    prompt("Entrez la valeur maximum  pour la tranche d'age de recherche :"),
+  );
+
+  if (!max || !min) {
+    console.log("⚠️ Filtrage annulé.");
+    return;
+  }
+
+  const resultat = contacts.filter((f) => min <= f.age && f.age <= max);
+
+  if (resultat.length !== 0) {
+    console.log("\n📍 Contacts agés de " + min + " ans à " + max + " ans :");
+    for (const profil of resultat) {
+      console.log(
+        "  " +
+          profil.prenom +
+          " " +
+          profil.nom +
+          " | " +
+          profil.ville +
+          " | " +
+          profil.email,
+      );
+    }
+  } else {
+    console.log(
+      "❌ Aucun contact de " + min + " ans à " + max + " ans  trouvé.",
+    );
+  }
+}
+
 // Lancer le menu
 function lancerMenu() {
   let choix;
@@ -160,6 +197,7 @@ function lancerMenu() {
     console.log("1-Afficher les contacts");
     console.log("2-Rechercher un contact");
     console.log("3-Filtrer les contacts par ville");
+    console.log("4-Filtrer les contacts par age");
     console.log("0-Fermer le menu");
     console.log("==========");
 
@@ -181,6 +219,11 @@ function lancerMenu() {
       case 3:
         // Filtre les contacts par ville
         filtrerParVille();
+        break;
+
+      case 4:
+        // Filtre les contacts par age
+        filtrerParAge();
         break;
 
       case 0:
