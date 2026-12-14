@@ -1,3 +1,7 @@
+// ======================
+//        VARIABLES
+// ======================
+
 // carnet de contacts
 const contacts = [
   {
@@ -66,5 +70,53 @@ const contacts = [
   },
 ];
 
-console.log(contacts)
+// ======================
+//        FONCTIONS
+// ======================
 
+// Afficher les contacts
+function afficherContacts() {
+  contacts.forEach((contact) => {
+    console.log(contact);
+  });
+}
+
+// Lancer le menu
+function lancerMenu() {
+  let choix;
+  do {
+    // Affichage des options du menu dans la console
+    console.log("===Menu===");
+    console.log("1-Afficher les contacts");
+    console.log("0-Fermer le menu");
+    console.log("==========");
+
+    // Ouverture de la fenêtre de saisie
+    choix = Number(prompt("Choisissez une action "));
+
+    // Lancement des fonctions suivant la saisie
+    switch (choix) {
+      case 1:
+        // Afficher les contacts
+        afficherContacts();
+        break;
+
+      case 0:
+        // Fermer le menu
+        console.log("Menu fermé");
+        break;
+
+      // erreur de saisie
+      default:
+        console.log("Erreur ! Veuillez saisir un nombre");
+    }
+  } while (choix !== 0);
+}
+
+// ======================
+//        TEST
+// ======================
+
+// === Lancer le menu ===
+// Décommentez la ligne suivante pour tester :
+lancerMenu();
