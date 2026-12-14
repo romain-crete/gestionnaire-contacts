@@ -114,7 +114,7 @@ function rechercherContact() {
   }
 }
 
-// Filtre les contacts par ville
+// Filtrer les contacts par ville
 function filtrerParVille() {
   const saisie = prompt("Entrez le nom d'une ville :");
 
@@ -151,7 +151,7 @@ function filtrerParVille() {
   }
 }
 
-// Filtre les contacts par age
+// Filtrer les contacts par age
 function filtrerParAge() {
   const min = Number(
     prompt("Entrez la valeur minimum  pour la tranche d'age de recherche :"),
@@ -188,6 +188,48 @@ function filtrerParAge() {
   }
 }
 
+// Trier des contacts par nom
+function trierContacts() {
+  const choix = Number(
+    prompt(`choix du style de trie :
+    1-trie nom par ordre alphabetique
+    2-trie croissant par age`),
+  );
+
+  let carnetTrie;
+
+  switch (choix) {
+    case 1:
+      //  1-trie nom par ordre alphabetique
+      carnetTrie = [...contacts].sort((a, b) => a.nom.localeCompare(b.nom));
+      console.log(`contacts triés par nom :`);
+      break;
+
+    case 2:
+      //  2-trie croissant par age
+      carnetTrie = [...contacts].sort((a, b) => a.age - b.age);
+      console.log(`contacts trié par age en ordre croissant :`);
+      break;
+
+    default:
+      console.log("Erreur ! Veuillez saisir un nombre");
+      return;
+  }
+  carnetTrie.forEach((contact) => {
+    console.log(
+      "  " +
+        contact.nom +
+        " " +
+        contact.prenom +
+        " | " +
+        contact.age +
+        " ans" +
+        " | " +
+        contact.ville,
+    );
+  });
+}
+
 // Lancer le menu
 function lancerMenu() {
   let choix;
@@ -198,6 +240,7 @@ function lancerMenu() {
     console.log("2-Rechercher un contact");
     console.log("3-Filtrer les contacts par ville");
     console.log("4-Filtrer les contacts par age");
+    console.log("5-Trier des contacts par nom");
     console.log("0-Fermer le menu");
     console.log("==========");
 
@@ -217,13 +260,18 @@ function lancerMenu() {
         break;
 
       case 3:
-        // Filtre les contacts par ville
+        // Filtrer les contacts par ville
         filtrerParVille();
         break;
 
       case 4:
-        // Filtre les contacts par age
+        // Filtrer les contacts par age
         filtrerParAge();
+        break;
+
+      case 5:
+        // Trier des contacts par nom
+        trierContacts();
         break;
 
       case 0:
