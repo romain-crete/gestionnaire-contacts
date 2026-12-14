@@ -114,6 +114,43 @@ function rechercherContact() {
   }
 }
 
+// Filtre les contacts par ville
+function filtrerParVille() {
+  const saisie = prompt("Entrez le nom d'une ville :");
+
+  if (!saisie) {
+    console.log("⚠️ Filtrage annulé.");
+    return;
+  }
+
+  const nomVille = saisie.trim().toLowerCase();
+
+  const resultat = contacts.filter(
+    (f) => f.ville.toLocaleLowerCase() === nomVille,
+  );
+
+  if (resultat.length !== 0) {
+    console.log(
+      "\n📍 Contacts à " + nomVille.trim() + " (" + resultat.length + ") :",
+    );
+    for (const profil of resultat) {
+      console.log(
+        "  " +
+          profil.prenom +
+          " " +
+          profil.nom +
+          " | " +
+          profil.age +
+          " ans" +
+          " | " +
+          profil.email,
+      );
+    }
+  } else {
+    console.log('❌ Aucune ville trouvée pour "' + nomVille + '"');
+  }
+}
+
 // Lancer le menu
 function lancerMenu() {
   let choix;
@@ -122,6 +159,7 @@ function lancerMenu() {
     console.log("===Menu===");
     console.log("1-Afficher les contacts");
     console.log("2-Rechercher un contact");
+    console.log("3-Filtrer les contacts par ville");
     console.log("0-Fermer le menu");
     console.log("==========");
 
@@ -138,6 +176,11 @@ function lancerMenu() {
       case 2:
         // Rechercher un contact
         rechercherContact();
+        break;
+
+      case 3:
+        // Filtre les contacts par ville
+        filtrerParVille();
         break;
 
       case 0:
