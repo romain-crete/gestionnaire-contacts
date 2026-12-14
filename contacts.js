@@ -81,6 +81,39 @@ function afficherContacts() {
   });
 }
 
+// Rechercher un contact
+function rechercherContact() {
+  const recherche = prompt("Entrez un nom ou prénom à rechercher :")
+    .trim()
+    .toLowerCase();
+
+  const resultat = contacts.find(
+    (r) =>
+      r.nom.toLowerCase().includes(recherche) ||
+      r.prenom.toLowerCase().includes(recherche),
+  );
+
+  if (resultat) {
+    console.log("✅ Contact trouvé :");
+    console.log(
+      resultat.prenom +
+        " " +
+        resultat.nom +
+        " | " +
+        resultat.ville +
+        " | " +
+        resultat.age +
+        " ans" +
+        " | " +
+        resultat.email +
+        " | " +
+        resultat.telephone,
+    );
+  } else {
+    console.log('❌ Aucun contact trouvé pour "' + recherche + '"');
+  }
+}
+
 // Lancer le menu
 function lancerMenu() {
   let choix;
@@ -88,6 +121,7 @@ function lancerMenu() {
     // Affichage des options du menu dans la console
     console.log("===Menu===");
     console.log("1-Afficher les contacts");
+    console.log("2-Rechercher un contact");
     console.log("0-Fermer le menu");
     console.log("==========");
 
@@ -99,6 +133,11 @@ function lancerMenu() {
       case 1:
         // Afficher les contacts
         afficherContacts();
+        break;
+
+      case 2:
+        // Rechercher un contact
+        rechercherContact();
         break;
 
       case 0:
@@ -119,4 +158,4 @@ function lancerMenu() {
 
 // === Lancer le menu ===
 // Décommentez la ligne suivante pour tester :
-lancerMenu();
+// lancerMenu();
