@@ -83,10 +83,14 @@ function afficherContacts() {
 
 // Rechercher un contact
 function rechercherContact() {
-  const recherche = prompt("Entrez un nom ou prénom à rechercher :")
-    .trim()
-    .toLowerCase();
+  const saisie = prompt("Entrez un nom ou prénom à rechercher :");
 
+  if (!saisie) {
+    console.log("⚠️ Recherche annulée.");
+    return;
+  }
+
+  const recherche = saisie.trim().toLowerCase();
   const resultat = contacts.find(
     (r) =>
       r.nom.toLowerCase().includes(recherche) ||
@@ -153,15 +157,23 @@ function filtrerParVille() {
 
 // Filtrer les contacts par age
 function filtrerParAge() {
-  const min = Number(
-    prompt("Entrez la valeur minimum  pour la tranche d'age de recherche :"),
-  );
-  const max = Number(
-    prompt("Entrez la valeur maximum  pour la tranche d'age de recherche :"),
+  const saisieMin = prompt(
+    "Entrez la valeur minimum  pour la tranche d'age de recherche :",
   );
 
-  if (!max || !min) {
+  const saisieMax = prompt(
+    "Entrez la valeur maximum  pour la tranche d'age de recherche :",
+  );
+  if (!saisieMax || !saisieMin) {
     console.log("⚠️ Filtrage annulé.");
+    return;
+  }
+
+  const min = Number(saisieMin);
+  const max = Number(saisieMax);
+
+  if (isNaN(min) || isNaN(max)) {
+    console.log("⚠️ Veuillez entrer des nombres valides.");
     return;
   }
 
@@ -230,6 +242,29 @@ function trierContacts() {
   });
 }
 
+// Supprimer un contact de la liste
+function supprimerContact() {
+  const demande = prompt("Entrer le nom du contact à supprimer");
+
+  if (!demande) {
+    console.log("⚠️ Demande annulée.");
+    return;
+  }
+
+  const nomProfil = demande.trim().toLowerCase();
+  const index = contacts.findIndex((i) => i.nom.toLowerCase() === nomProfil);
+
+  if (index === -1) {
+    console.log("⚠️ Ce nom n'est pas dans la liste");
+    return;
+  }
+
+  let suppression = contacts.splice(index, 1);
+
+  console.log(`Liste mise à jour :`);
+  afficherContacts();
+}
+
 // Lancer le menu
 function lancerMenu() {
   let choix;
@@ -241,6 +276,7 @@ function lancerMenu() {
     console.log("3-Filtrer les contacts par ville");
     console.log("4-Filtrer les contacts par age");
     console.log("5-Trier des contacts par nom");
+    console.log("6-Supprimer un contact de la liste");
     console.log("0-Fermer le menu");
     console.log("==========");
 
@@ -272,6 +308,11 @@ function lancerMenu() {
       case 5:
         // Trier des contacts par nom
         trierContacts();
+        break;
+
+      case 6:
+        // Supprimer un contact de la liste
+        supprimerContact();
         break;
 
       case 0:
